@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pendidikan & Teknologi AI - SMAKERS</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --main-bg: linear-gradient(135deg, #3A0CA3, #4361EE, #4CC9F0);
+    --card-bg: rgba(255,255,255,0.12);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255,255,255,0.9);
+    --text-muted: rgba(255,255,255,0.7);
+    --text-accent: #4CC9F0;
+    --muted-white: rgba(255,255,255,0.85);
+    --accent: #4CC9F0;
+    --shadow: 0 10px 25px rgba(0,0,0,0.2);
+    --secondary: #7209B7;
+    --transition-duration: 0.6s;
+}
+body.light {
+    --main-bg: linear-gradient(135deg, #FFE8D6, #FFD6A5, #FDFFB6);
+    --card-bg: rgba(255, 255, 83, 0.1);
+    --text-primary: #222222;
+    --text-secondary: #444444;
+    --text-muted: #666666;
+    --text-accent: #f4ad50;
+    --muted-white: rgba(0,0,0,0.85);
+    --accent: #f09813;
+    --shadow: 0 10px 25px rgba(0,0,0,0.1);
+    --secondary: #c77dff;
+}
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--main-bg);
+    color: var(--text-primary);
+    transition: background-color var(--transition-duration) ease, color var(--transition-duration) ease;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background Decorations */
+.bg-decoration {
+    position: fixed;
+    z-index: -1;
+    opacity: 0.05;
+    pointer-events: none;
+    transition: opacity var(--transition-duration) ease;
+}
+.bg-circle {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: absolute;
+    transition: background-color var(--transition-duration) ease;
+}
+.circle-1 {
+    top: 10%;
+    left: 5%;
+    animation: float 15s ease-in-out infinite;
+}
+.circle-2 {
+    bottom: 15%;
+    right: 8%;
+    width: 200px;
+    height: 200px;
+    animation: float 12s ease-in-out infinite reverse;
+}
+.circle-3 {
+    top: 50%;
+    left: 80%;
+    width: 150px;
+    height: 150px;
+    animation: float 18s ease-in-out infinite;
+}
+.bg-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+    opacity: 0.3;
+    transition: opacity var(--transition-duration) ease;
+}
+
+/* NAVBAR */
+nav {
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.08);
+    padding: 15px 40px;
+    position: fixed; top:0; left:0; right:0;
+    z-index:999;
+    border-bottom:1px solid rgba(255,255,255,0.12);
+    display:flex; justify-content:space-between; align-items:center;
+    transition: all 0.3s ease, background-color var(--transition-duration) ease;
+}
+nav.scrolled {
+    padding: 10px 40px;
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+nav h2 { 
+    margin:0; 
+    font-weight:700; 
+    color:var(--muted-white); 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color var(--transition-duration) ease;
+}
+nav h2 i {
+    font-size: 1.5rem;
+    color: var(--accent);
+    transition: color var(--transition-duration) ease;
+}
+nav .nav-actions { display:flex; gap:10px; align-items:center; }
+nav button {
+    padding: 10px 18px; border-radius: 20px;
+    border:none; cursor:pointer; background:white;
+    color:#3A0CA3; font-weight:600; transition:.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+nav button.small { padding: 8px 12px; font-size:0.9rem; border-radius:12px; }
+nav button:hover { transform: scale(1.06); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+/* HERO */
+.hero {
+    padding: 150px 20px 60px;
+    text-align:center; position:relative;
+    background-image: url('https://images.unsplash.com/photo-1581093588401-0b0dbd60b0d1?auto=format&fit=crop&w=1400&q=80');
+    background-size: cover;
+    background-position: center;
+    border-radius:0 0 30px 30px;
+    overflow: hidden;
+    transition: filter var(--transition-duration) ease;
+}
+.hero::after {
+    content:'';
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.35); border-radius:0 0 30px 30px;
+    transition: background-color var(--transition-duration) ease;
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.hero h1 {
+    font-size:3rem; margin-bottom:10px; animation: glow 3s infinite alternate;
+    color:#fff; position:relative;
+}
+.hero p { 
+    color:#fff; 
+    margin:0 auto 20px; 
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+@keyframes glow { 
+    from{ text-shadow:0 0 10px #fff; } 
+    to { text-shadow:0 0 40px #4CC9F0; } 
+}
+.hero button {
+    padding:12px 25px; border-radius:30px; border:none; background:#fff; color:#3A0CA3;
+    font-weight:600; cursor:pointer; transition:.3s; position:relative; z-index:1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+.hero button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 225, 0, 0.613), transparent);
+    transition: 0.5s;
+}
+.hero button:hover::before {
+    left: 100%;
+}
+.hero button:hover { transform: scale(1.1); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+/* Floating Elements */
+.floating-element {
+    position: absolute;
+    z-index: 1;
+    opacity: 0.7;
+    animation: float 6s ease-in-out infinite;
+    transition: color var(--transition-duration) ease;
+}
+.floating-1 {
+    top: 20%;
+    left: 10%;
+    font-size: 2rem;
+    color: var(--accent);
+}
+.floating-2 {
+    bottom: 25%;
+    right: 10%;
+    font-size: 1.5rem;
+    color: var(--secondary);
+}
+.floating-3 {
+    top: 40%;
+    right: 15%;
+    font-size: 1.8rem;
+    color: var(--accent);
+}
+
+/* CARDS */
+.cards {
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:25px; padding:40px; max-width:1100px; margin:20px auto;
+    position: relative;
+}
+.card {
+    background: var(--card-bg); padding:25px;
+    border-radius:20px; backdrop-filter:blur(6px);
+    box-shadow: var(--shadow);
+    transition:transform .3s, box-shadow .3s, background-color var(--transition-duration) ease, box-shadow var(--transition-duration) ease; 
+    position:relative; overflow:hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--secondary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease, background var(--transition-duration) ease;
+}
+.card:hover::before {
+    transform: scaleX(1);
+}
+.card:hover { transform:translateY(-8px); box-shadow:0 20px 40px rgba(0,0,0,0.35); }
+.card h3 { 
+    margin-top:0; 
+    color: var(--text-primary); 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color var(--transition-duration) ease;
+}
+.card h3 i {
+    color: var(--accent);
+    transition: color var(--transition-duration) ease;
+}
+.card p { 
+    color: var(--text-secondary); 
+    line-height: 1.6;
+    transition: color var(--transition-duration) ease;
+}
+.card img.decor {
+    position:absolute; width:80px; opacity:0.15; z-index:0; top:10px; right:10px;
+    animation: float 6s ease-in-out infinite alternate;
+}
+@keyframes float { 
+    0% { transform: translateY(0); } 
+    50% { transform: translateY(-15px); } 
+    100% { transform: translateY(0); } 
+}
+.card .card-actions { margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
+.card .btn { 
+    background:white; 
+    color:#3A0CA3; 
+    padding:8px 12px; 
+    border-radius:12px; 
+    border:none; 
+    cursor:pointer; 
+    font-weight:600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+.card .btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255,255,255,0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+.card .btn:hover::after {
+    animation: ripple 1s ease-out;
+}
+.card .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(20, 20);
+    opacity: 0;
+  }
+}
+
+/* FEATURES SECTION */
+.features {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    position: relative;
+}
+.features h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-primary);
+    transition: color var(--transition-duration) ease;
+}
+.features h2:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: background var(--transition-duration) ease;
+}
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+.feature-item {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    transition: all 0.3s, background-color var(--transition-duration) ease, box-shadow var(--transition-duration) ease;
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+}
+.feature-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.feature-item:hover::before {
+    opacity: 1;
+}
+.feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+.feature-item i {
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 15px;
+    transition: color var(--transition-duration) ease;
+}
+.feature-item h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+    transition: color var(--transition-duration) ease;
+}
+.feature-item p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    transition: color var(--transition-duration) ease;
+}
+
+/* STATS SECTION */
+.stats {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 40px 20px;
+    background: var(--card-bg);
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: background-color var(--transition-duration) ease, box-shadow var(--transition-duration) ease;
+}
+.stats h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+    position: relative;
+    color: var(--text-primary);
+    transition: color var(--transition-duration) ease;
+}
+.stats h2:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: background var(--transition-duration) ease;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+.stat-item {
+    text-align: center;
+    padding: 20px;
+}
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: block;
+    transition: color var(--transition-duration) ease;
+}
+.stat-label {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    transition: color var(--transition-duration) ease;
+}
+
+/* GALLERY / CAROUSEL */
+.gallery { 
+    max-width:1100px; 
+    margin:10px auto 40px; 
+    padding:10px; 
+}
+.gallery h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.2rem;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-primary);
+    transition: color var(--transition-duration) ease;
+}
+.gallery h2:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: background var(--transition-duration) ease;
+}
+.carousel { 
+    position:relative; 
+    overflow:hidden; 
+    border-radius:16px; 
+    background:rgba(255,255,255,0.05); 
+    border:1px solid rgba(255,255,255,0.08); 
+    box-shadow: var(--shadow);
+    transition: box-shadow var(--transition-duration) ease;
+}
+.carousel-track { 
+    display:flex; 
+    transition: transform 0.45s ease; 
+    will-change: transform; 
+}
+.carousel-item { 
+    min-width:100%; 
+    user-select:none; 
+    position:relative; 
+    height:360px; 
+    background-size:cover; 
+    background-position:center; 
+    transition: filter var(--transition-duration) ease;
+}
+.carousel-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+.carousel-caption h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.3rem;
+}
+.carousel-caption p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+.carousel-controls { 
+    position:absolute; 
+    width:100%; 
+    top:50%; 
+    transform:translateY(-50%); 
+    display:flex; 
+    justify-content:space-between; 
+    padding:0 12px; 
+    pointer-events:none; 
+}
+.carousel-controls button { 
+    pointer-events:all; 
+    background: rgba(255,255,255,0.12); 
+    border:none; 
+    color:white; 
+    font-size:1.2rem; 
+    padding:10px; 
+    border-radius:999px; 
+    cursor:pointer; 
+    backdrop-filter:blur(4px); 
+    transition: all 0.3s;
+}
+.carousel-controls button:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.1);
+}
+.carousel-dots { 
+    text-align:center; 
+    margin-top:10px; 
+}
+.dot { 
+    display:inline-block; 
+    width:10px; 
+    height:10px; 
+    border-radius:50%; 
+    background: rgba(255,255,255,0.25); 
+    margin:0 6px; 
+    cursor:pointer; 
+    transition: all 0.3s;
+}
+.dot.active { 
+    background:white; 
+    box-shadow:0 2px 8px rgba(0,0,0,0.25); 
+    transform: scale(1.2);
+}
+
+/* ACCORDION */
+.accordion { 
+    max-width:900px; 
+    margin:auto; 
+    padding:20px; 
+}
+.accordion h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.2rem;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-primary);
+    transition: color var(--transition-duration) ease;
+}
+.accordion h2:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: background var(--transition-duration) ease;
+}
+details { 
+    background: rgba(255,255,255,0.12); 
+    padding:15px; 
+    border-radius:15px; 
+    margin-bottom:10px; 
+    cursor:pointer; 
+    color:var(--text-primary);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s, background-color var(--transition-duration) ease;
+}
+details:hover {
+    background: rgba(255,255,255,0.15);
+}
+details[open] {
+    background: rgba(255,255,255,0.18);
+}
+details summary { 
+    font-weight:600; 
+    font-size:1.05rem; 
+    outline:none; 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    transition: color var(--transition-duration) ease;
+}
+details summary::marker {
+    color: var(--accent);
+    transition: color var(--transition-duration) ease;
+}
+details p { 
+    color: var(--text-secondary); 
+    margin-top:8px; 
+    line-height: 1.6;
+    padding-left: 25px;
+    transition: color var(--transition-duration) ease;
+}
+
+/* MODAL */
+.modal-bg { 
+    position:fixed; 
+    top:0; 
+    left:0; 
+    width:100%; 
+    height:100%; 
+    background:rgba(0,0,0,0.6); 
+    display:none; 
+    justify-content:center; 
+    align-items:center; 
+    z-index:1200; 
+    animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.modal { 
+    background:var(--card-bg); 
+    backdrop-filter:blur(8px); 
+    padding:22px; 
+    border-radius:16px; 
+    width:92%; 
+    max-width:760px; 
+    color:var(--text-primary); 
+    text-align:left; 
+    box-shadow:0 18px 50px rgba(0,0,0,0.5); 
+    border: 1px solid rgba(255,255,255,0.1);
+    animation: modalSlideIn 0.3s ease;
+    transition: background-color var(--transition-duration) ease, box-shadow var(--transition-duration) ease;
+}
+@keyframes modalSlideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.modal .modal-header { 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    gap:10px; 
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+.modal .modal-body { 
+    margin-top:12px; 
+}
+.modal .modal-body p,
+.modal .modal-body ul,
+.modal .modal-body li {
+    color: var(--text-secondary);
+    transition: color var(--transition-duration) ease;
+}
+.modal .close-btn { 
+    padding:8px 14px; 
+    border:none; 
+    background:white; 
+    color:#3A0CA3; 
+    border-radius:12px; 
+    cursor:pointer; 
+    font-weight:600; 
+    transition: all 0.3s;
+}
+.modal .close-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* VIDEO PLAYER */
+.video-wrap { 
+    position:relative; 
+    padding-top:56.25%; 
+    width:100%; 
+    border-radius:12px; 
+    overflow:hidden; 
+    background:#000; 
+}
+.video-wrap iframe, .video-wrap video { 
+    position:absolute; 
+    top:0; 
+    left:0; 
+    width:100%; 
+    height:100%; 
+    border:0; 
+}
+
+/* BACK TO TOP */
+#backToTop { 
+    position: fixed; 
+    right:20px; 
+    bottom:20px; 
+    z-index:1100; 
+    display:none; 
+    background:white; 
+    color:#3A0CA3; 
+    border:none; 
+    padding:10px 12px; 
+    border-radius:12px; 
+    cursor:pointer; 
+    font-weight:700; 
+    box-shadow:0 8px 20px rgba(0,0,0,0.25); 
+    transition: all 0.3s;
+}
+#backToTop:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* FOOTER */
+footer {
+    margin-top:30px; 
+    text-align:center; 
+    padding:20px; 
+    font-weight:300;
+    background: rgba(0,0,0,0.1);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    transition: background-color var(--transition-duration) ease;
+}
+footer p {
+    color: var(--text-secondary);
+    transition: color var(--transition-duration) ease;
+}
+
+/* SCROLL ANIMATION */
+.hidden { opacity:0; transform:translateY(40px); transition:.8s ease-out; }
+.show { opacity:1; transform:translateY(0); }
+
+/* RESPONSIVE */
+@media(max-width:720px){
+    .hero { padding-top:120px; }
+    .hero h1 { font-size: 2.2rem; }
+    .carousel-item { height:240px; }
+    .card { padding:18px; }
+    nav { padding: 15px 20px; }
+    nav.scrolled { padding: 10px 20px; }
+    .features h2, .gallery h2, .accordion h2 { font-size: 1.8rem; }
+    .floating-element {
+        display: none;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .carousel-caption h3 {
+        font-size: 1.1rem;
+    }
+    .carousel-caption p {
+        font-size: 0.8rem;
+    }
+}
+
+/* Theme transition overlay */
+.theme-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--main-bg);
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Theme Transition Overlay -->
+<div class="theme-transition-overlay" id="themeTransitionOverlay"></div>
+
+<!-- Background Decorations -->
+<div class="bg-decoration">
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-circle circle-3"></div>
+</div>
+<div class="bg-grid"></div>
+
+<!-- Floating Elements -->
+<div class="floating-element floating-1">
+    <i class="fas fa-atom"></i>
+</div>
+<div class="floating-element floating-2">
+    <i class="fas fa-microchip"></i>
+</div>
+<div class="floating-element floating-3">
+    <i class="fas fa-rocket"></i>
+</div>
+
+<nav id="navbar">
+    <h2><i class="fas fa-graduation-cap"></i> SMAKERS</h2>
+    <div class="nav-actions">
+        <button class="small" onclick="openModal('about')"><i class="fas fa-info-circle"></i> Tentang</button>
+        <button onclick="toggleTheme()"><i class="fas fa-moon"></i> Mode Gelap / Terang</button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero hidden" id="hero">
+    <div class="hero-content">
+        <h1>Pendidikan Masa Depan Berbasis Teknologi AI</h1>
+        <p>Belajar lebih cepat, kreatif, dan menyenangkan dengan AI dan teknologi modern. SMAKERS menghadirkan solusi pendidikan inovatif untuk generasi masa depan.</p>
+        <button onclick="openModal('tips')"><i class="fas fa-lightbulb"></i> Lihat Tips Belajar AI</button>
+    </div>
+</div>
+
+<!-- CARDS -->
+<div class="cards" id="main-cards">
+    <div class="card hidden">
+        <h3><i class="fas fa-robot"></i> Kecerdasan Buatan</h3>
+        <p>AI menganalisis pola belajar siswa dan mempersonalisasi materi. Guru dapat menilai otomatis dan memberi rekomendasi pembelajaran yang sesuai dengan kebutuhan setiap siswa.</p>
+        <div class="card-actions">
+            <button class="btn" onclick="openModal('ai')"><i class="fas fa-book-open"></i> Pelajari Lebih Lanjut</button>
+        </div>
+    </div>
+
+    <div class="card hidden">
+        <h3><i class="fas fa-brain"></i> Future Skills & AI Literacy</h3>
+        <p>Memahami AI agar siap menghadapi dunia kerja modern. Belajar kreatif, bukan sekedar menghafal, dan memahami risiko data serta etika dalam penggunaan teknologi.</p>
+        <div class="card-actions">
+            <button class="btn" onclick="openModal('video')"><i class="fas fa-play-circle"></i> Tonton Video</button>
+        </div>
+    </div>
+
+    <div class="card hidden">
+        <h3><i class="fas fa-vr-cardboard"></i> AR & VR</h3>
+        <p>AR/VR memberikan simulasi laboratorium dan visualisasi konsep abstrak yang meningkatkan keterlibatan siswa dalam proses pembelajaran.</p>
+        <div class="card-actions">
+            <button class="btn" onclick="openModal('arvr')"><i class="fas fa-eye"></i> Lihat Demo</button>
+        </div>
+    </div>
+
+    <div class="card hidden">
+        <h3><i class="fas fa-chart-bar"></i> Big Data Learning</h3>
+        <p>Analitik data besar memberikan wawasan hasil belajar dan rekomendasi pembelajaran adaptif untuk meningkatkan efektivitas pendidikan.</p>
+        <div class="card-actions">
+            <button class="btn" onclick="openModal('bigdata')"><i class="fas fa-chart-line"></i> Lihat Laporan</button>
+        </div>
+    </div>
+</div>
+
+<!-- FEATURES SECTION -->
+<div class="features hidden">
+    <h2>Keunggulan Platform Kami</h2>
+    <div class="feature-grid">
+        <div class="feature-item">
+            <i class="fas fa-user-graduate"></i>
+            <h3>Pembelajaran Personal</h3>
+            <p>Setiap siswa mendapatkan pengalaman belajar yang disesuaikan dengan kemampuan dan gaya belajar mereka.</p>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <h3>Guru sebagai Fasilitator</h3>
+            <p>Guru berperan sebagai mentor yang membimbing siswa dalam proses belajar yang lebih mandiri.</p>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-chart-pie"></i>
+            <h3>Analitik Real-time</h3>
+            <p>Pantau perkembangan belajar siswa dengan analitik yang akurat dan terperinci.</p>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Akses Multi-Platform</h3>
+            <p>Akses materi pembelajaran dari berbagai perangkat kapan saja dan di mana saja.</p>
+        </div>
+    </div>
+</div>
+
+<!-- STATS SECTION -->
+<div class="stats hidden">
+    <h2>Dampak Teknologi pada Pendidikan</h2>
+    <div class="stats-grid">
+        <div class="stat-item">
+            <span class="stat-number" id="stat1">0</span>
+            <span class="stat-label">Peningkatan Keterlibatan Siswa</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" id="stat2">0</span>
+            <span class="stat-label">Penghematan Waktu Guru</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" id="stat3">0</span>
+            <span class="stat-label">Peningkatan Hasil Belajar</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" id="stat4">0</span>
+            <span class="stat-label">Sekolah yang Mengadopsi</span>
+        </div>
+    </div>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery hidden">
+    <h2>Galeri Pembelajaran</h2>
+    <div class="carousel">
+        <div class="carousel-track" id="carouselTrack">
+            <!-- Slide 1: AI in Classroom -->
+            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                <div class="carousel-caption">
+                    <h3>AI dalam Kelas Modern</h3>
+                    <p>Teknologi AI membantu personalisasi pembelajaran untuk setiap siswa</p>
+                </div>
+            </div>
+            <!-- Slide 2: Virtual Reality Learning -->
+            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1484&q=80')">
+                <div class="carousel-caption">
+                    <h3>Pembelajaran dengan VR</h3>
+                    <p>Pengalaman belajar imersif dengan teknologi Virtual Reality</p>
+                </div>
+            </div>
+            <!-- Slide 3: Data Analytics -->
+            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                <div class="carousel-caption">
+                    <h3>Analitik Data Pendidikan</h3>
+                    <p>Big Data membantu memahami pola belajar dan meningkatkan hasil</p>
+                </div>
+            </div>
+            <!-- Slide 4: Collaborative Learning -->
+            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                <div class="carousel-caption">
+                    <h3>Kolaborasi Digital</h3>
+                    <p>Siswa berkolaborasi menggunakan platform pembelajaran modern</p>
+                </div>
+            </div>
+            <!-- Slide 5: Coding Education -->
+            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80')">
+                <div class="carousel-caption">
+                    <h3>Pendidikan Coding</h3>
+                    <p>Memperkenalkan pemrograman sejak dini untuk masa depan digital</p>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-controls">
+            <button id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+            <button id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+</div>
+
+<!-- ACCORDION -->
+<div class="accordion hidden">
+    <h2>Pertanyaan Umum</h2>
+    <details>
+        <summary><i class="fas fa-question-circle"></i> Apa itu pembelajaran berbasis AI?</summary>
+        <p>Pembelajaran berbasis AI adalah pendekatan pendidikan yang menggunakan kecerdasan buatan untuk menganalisis pola belajar siswa, memberikan rekomendasi materi yang sesuai, dan menyesuaikan pengalaman belajar secara personal.</p>
+    </details>
+    <details>
+        <summary><i class="fas fa-question-circle"></i> Bagaimana AI membantu guru?</summary>
+        <p>AI membantu guru dengan menganalisis data pembelajaran, memberikan rekomendasi intervensi untuk siswa yang membutuhkan bantuan, dan mengotomatisasi tugas administratif sehingga guru dapat fokus pada pengajaran yang lebih berkualitas.</p>
+    </details>
+    <details>
+        <summary><i class="fas fa-question-circle"></i> Apakah platform ini aman untuk data siswa?</summary>
+        <p>Ya, kami menggunakan enkripsi tingkat tinggi dan mematuhi regulasi perlindungan data untuk memastikan informasi pribadi siswa tetap aman dan terlindungi.</p>
+    </details>
+    <details>
+        <summary><i class="fas fa-question-circle"></i> Bagaimana cara memulai menggunakan platform ini?</summary>
+        <p>Anda dapat menghubungi tim kami untuk mendapatkan demo dan panduan penggunaan platform. Kami juga menyediakan pelatihan untuk guru dan staf pendukung.</p>
+    </details>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+            <h3 id="modalTitle">Judul</h3>
+            <div>
+                <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i> Tutup</button>
+            </div>
+        </div>
+        <div class="modal-body" id="modalBody"><p>Konten akan dimuat di sini...</p></div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 SMAKERS | Membangun Generasi Cerdas dengan Teknologi</p>
+    <p><i class="fas fa-envelope"></i> smakaugkediri@yahoo.co.id | <i class="fas fa-phone"></i> (0354)771564</p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="backToTop" title="Kembali ke atas" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// Theme toggle with smooth transition
+function toggleTheme(){ 
+    const overlay = document.getElementById('themeTransitionOverlay');
+    const themeIcon = document.querySelector('nav button i.fa-moon, nav button i.fa-sun');
+    
+    // Show overlay
+    overlay.style.opacity = '1';
+    
+    // Toggle theme after a short delay
+    setTimeout(() => {
+        document.body.classList.toggle('light'); 
+        
+        // Update icon
+        if (themeIcon) {
+            if (document.body.classList.contains('light')) {
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+            }
+        }
+        
+        // Hide overlay after transition
+        setTimeout(() => {
+            overlay.style.opacity = '0';
+        }, 300);
+    }, 50);
+}
+
+// Modal functions
+function openModal(key){ 
+    const modalBg = document.getElementById('modalBg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody'); 
+    let title = '', body = ''; 
+    
+    if(key === 'tips'){ 
+        title = 'Tips Belajar AI'; 
+        body = '<p>Berikut adalah tips untuk memaksimalkan pembelajaran dengan AI:</p><ul><li>Gunakan AI untuk membuat rangkuman materi yang panjang</li><li>Manfaatkan latihan interaktif yang disesuaikan dengan kemampuan Anda</li><li>Atur micro-goals untuk setiap sesi belajar</li><li>Gunakan analitik pembelajaran untuk mengidentifikasi area yang perlu ditingkatkan</li></ul>'; 
+    }
+    else if(key === 'ai'){ 
+        title = 'Kecerdasan Buatan (AI)'; 
+        body = '<p>AI menganalisis pola belajar siswa dan menyusun jalur belajar personal. Dengan teknologi ini, setiap siswa dapat belajar sesuai dengan kecepatan dan gaya belajar mereka sendiri.</p><div class="video-wrap"><iframe src="https://www.youtube.com/embed/X6Tj2PT41v8" allowfullscreen></iframe></div>'; 
+    }
+    else if(key === 'video'){ 
+        title = 'Video Penjelasan AI'; 
+        body = '<div class="video-wrap"><iframe src="https://www.youtube.com/embed/NnGB0Hhm8Yg" allowfullscreen></iframe></div><p>Video ini menjelaskan bagaimana AI dapat merevolusi cara kita belajar dan mengajar.</p>'; 
+    }
+    else if(key === 'arvr'){ 
+        title = 'AR & VR — Contoh Aplikasi'; 
+        body = '<p>Teknologi Augmented Reality (AR) dan Virtual Reality (VR) memberikan pengalaman belajar yang imersif:</p><ul><li>Simulasi lab virtual untuk eksperimen sains yang aman</li><li>Visualisasi data 3D untuk memahami konsep kompleks</li><li>Tur virtual ke situs bersejarah atau lokasi geografis</li></ul>'; 
+    }
+    else if(key === 'bigdata'){ 
+        title = 'Big Data Learning'; 
+        body = '<p>Analitik data pembelajaran memberikan wawasan mendalam tentang:</p><ul><li>80% siswa memahami konsep dengan baik</li><li>20% siswa membutuhkan intervensi tambahan</li><li>Rekomendasi materi berdasarkan pola kesalahan umum</li><li>Prediksi performa siswa berdasarkan data historis</li></ul>'; 
+    }
+    else if(key === 'about'){ 
+        title = 'Tentang SMAKERS'; 
+        body = '<p>SMAKERS adalah platform edukasi modern yang menghubungkan teknologi dengan pembelajaran. Kami berkomitmen untuk menciptakan pengalaman belajar yang personal, efektif, dan menyenangkan bagi setiap siswa.</p><p>Visi kami adalah membekali generasi muda dengan keterampilan dan pengetahuan yang diperlukan untuk sukses di era digital.</p>'; 
+    }
+    else{ 
+        title = 'Informasi'; 
+        body = '<p>Konten belum tersedia.</p>'; 
+    }
+    
+    modalTitle.innerText = title; 
+    modalBody.innerHTML = body; 
+    modalBg.style.display = 'flex';
+}
+
+function closeModal(){ 
+    document.getElementById('modalBg').style.display = 'none'; 
+}
+
+// Back to top functionality
+window.addEventListener('scroll', () => { 
+    document.getElementById('backToTop').style.display = (window.scrollY > 400 ? 'block' : 'none'); 
+    
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});
+
+function scrollToTop(){ 
+    window.scrollTo({top:0, behavior:'smooth'}); 
+}
+
+// Scroll animation
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.hidden').forEach((el, i) => { 
+        setTimeout(() => el.classList.add('show'), 120 + i * 120); 
+    });
+    
+    // Initialize carousel
+    initCarousel();
+    
+    // Initialize stats counter
+    initStatsCounter();
+});
+
+// Carousel functionality
+function initCarousel() {
+    const track = document.getElementById('carouselTrack');
+    const dotsContainer = document.getElementById('carouselDots');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    const items = track.querySelectorAll('.carousel-item');
+    const totalItems = items.length;
+    let currentIndex = 0;
+    
+    // Create dots
+    items.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (index === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+    });
+    
+    // Update carousel position
+    function updateCarousel() {
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        
+        // Update dots
+        document.querySelectorAll('.dot').forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentIndex);
+        });
+    }
+    
+    // Go to specific slide
+    function goToSlide(index) {
+        currentIndex = index;
+        updateCarousel();
+    }
+    
+    // Next slide
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % totalItems;
+        updateCarousel();
+    }
+    
+    // Previous slide
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+        updateCarousel();
+    }
+    
+    // Event listeners
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+    
+    // Auto slide
+    setInterval(nextSlide, 5000);
+}
+
+// Stats counter animation
+function initStatsCounter() {
+    const stat1 = document.getElementById('stat1');
+    const stat2 = document.getElementById('stat2');
+    const stat3 = document.getElementById('stat3');
+    const stat4 = document.getElementById('stat4');
+    
+    // Check if stats section is in view
+    const statsSection = document.querySelector('.stats');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(stat1, 0, 87, 2000);
+                animateCounter(stat2, 0, 65, 2000);
+                animateCounter(stat3, 0, 42, 2000);
+                animateCounter(stat4, 0, 1200, 2000);
+                observer.unobserve(statsSection);
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    observer.observe(statsSection);
+}
+
+function animateCounter(element, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const value = Math.floor(progress * (end - start) + start);
+        if (end > 1000) {
+            element.textContent = value.toLocaleString() + '+';
+        } else {
+            element.textContent = value + '%';
+        }
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        }
+    };
+    window.requestAnimationFrame(step);
+}
+</script>
+
+</body>
+</html>
